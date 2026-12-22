@@ -18,11 +18,6 @@
   ],
   "packageRules": [
     {
-      "description": "Preset 10 needs conventional-changelog-writer 9; the release notes generator of semantic-release 25 still loads writer 8",
-      "matchPackageNames": ["conventional-changelog-conventionalcommits"],
-      "allowedVersions": "<10"
-    },
-    {
       "matchUpdateTypes": ["major"],
       "addLabels": ["major"]
     },

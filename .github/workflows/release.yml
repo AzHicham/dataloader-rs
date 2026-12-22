@@ -34,13 +34,12 @@ jobs:
       - name: Install semantic-release-cargo
         uses: EricCrosson/install-github-release-binary@679a6508ba13bc1eac11e387f729a8bc421ac07a # v2
         with:
-          targets: semantic-release-cargo/semantic-release-cargo@v2.2.30
+          targets: semantic-release-cargo/semantic-release-cargo@v2.4.84
 
-      # semantic-release 25 and its changelog and git plugins need Node.js
-      # 22.22.2+ or 24.15+.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # semantic-release 26 and its plugins need Node.js 26.13+.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
           # Like the release builds, restore no cache.
           package-manager-cache: false
 
@@ -55,15 +54,12 @@ jobs:
           # Dry-run on dev: analyze commits and report the next version without
           # creating tags, GitHub releases, or pushing anything.
           DRY_RUN: ${{ github.ref_name == 'dev' }}
-        # The conventionalcommits preset stays on 9.x: 10 needs
-        # conventional-changelog-writer 9, and the release notes generator of
-        # semantic-release 25 still loads writer 8.
         run: >-
           npx --yes
-          -p semantic-release@25.0.9
-          -p @semantic-release/changelog@7.0.0
-          -p @semantic-release/git@11.0.1
-          -p @semantic-release/exec@7.1.0
-          -p conventional-changelog-conventionalcommits@9.3.1
+          -p semantic-release@26.0.3
+          -p @semantic-release/changelog@8.0.0
+          -p @semantic-release/git@12.0.0
+          -p @semantic-release/exec@8.0.1
+          -p conventional-changelog-conventionalcommits@10.4.3
           -p @saithodev/semantic-release-backmerge@4.0.1
           semantic-release --dry-run="$DRY_RUN"
