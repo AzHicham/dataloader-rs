@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1794303053946,
+  "lastUpdate": 1797966819546,
   "repoUrl": "https://github.com/AzHicham/dataloader-rs",
   "entries": {
     "Rust benchmarks": [
@@ -6359,6 +6359,408 @@ window.BENCHMARK_DATA = {
             "name": "sampler/random/100000",
             "value": 395871,
             "range": "± 7144",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "hicham.azimani-ext@wearewaiv.com",
+            "name": "Hicham Azimani",
+            "username": "AzHicham"
+          },
+          "committer": {
+            "email": "hicham.azimani-ext@wearewaiv.com",
+            "name": "Hicham Azimani",
+            "username": "AzHicham"
+          },
+          "distinct": true,
+          "id": "3b022a6a5460b489fc340a4ba378457edf4dc643",
+          "message": "ci: update the actions and semantic-release to 26\n\nsemantic-release 26 and its plugins need Node.js 26. Its release notes\ngenerator loads conventional-changelog-writer 9, so the conventionalcommits\npreset can move to 10 and Renovate no longer holds it back.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T19:07:51Z",
+          "tree_id": "015edef39d6d28a3faa49be77eb8a6581d169cad",
+          "url": "https://github.com/AzHicham/dataloader-rs/commit/3b022a6a5460b489fc340a4ba378457edf4dc643"
+        },
+        "date": 1797966818940,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "async_http/futures/w1_c64",
+            "value": 105852618,
+            "range": "± 699551",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/threads/w1_c64",
+            "value": 104621417,
+            "range": "± 482642",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/futures/w2_c32",
+            "value": 100138894,
+            "range": "± 1023263",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/threads/w2_c32",
+            "value": 105338636,
+            "range": "± 16459316",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/futures/w4_c16",
+            "value": 98162788,
+            "range": "± 623238",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/threads/w4_c16",
+            "value": 131492638,
+            "range": "± 15843796",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/futures/w8_c1",
+            "value": 731441815,
+            "range": "± 3866936",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "async_http/threads/w8_c1",
+            "value": 736150556,
+            "range": "± 1899537",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/1",
+            "value": 126758,
+            "range": "± 2305",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/8",
+            "value": 38074,
+            "range": "± 1404",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/32",
+            "value": 18487,
+            "range": "± 1024",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/128",
+            "value": 9657,
+            "range": "± 196",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/512",
+            "value": 5924,
+            "range": "± 101",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/1024",
+            "value": 5048,
+            "range": "± 41",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/sequential/bs/4096",
+            "value": 4161,
+            "range": "± 28",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/1",
+            "value": 1194003,
+            "range": "± 77492",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/8",
+            "value": 132694,
+            "range": "± 5595",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/32",
+            "value": 42571,
+            "range": "± 1256",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/128",
+            "value": 24029,
+            "range": "± 939",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/512",
+            "value": 18854,
+            "range": "± 437",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/1024",
+            "value": 21052,
+            "range": "± 371",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "batch_size/parallel/bs/4096",
+            "value": 17186,
+            "range": "± 956",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "first_batch/w0_items1",
+            "value": 4377952,
+            "range": "± 11002",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "first_batch/w1_items1",
+            "value": 4403105,
+            "range": "± 5375",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "first_batch/w0_items2",
+            "value": 2227187,
+            "range": "± 4173",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "first_batch/w0_items4",
+            "value": 1139203,
+            "range": "± 62318",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "first_batch/w1_items4",
+            "value": 1150946,
+            "range": "± 41406",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_item/decode_pad_float_normalize",
+            "value": 495747,
+            "range": "± 47110",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_item/decode",
+            "value": 312179,
+            "range": "± 761",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_collate/f32_64x3x224x224/NCHW_buffers0",
+            "value": 11376801,
+            "range": "± 288289",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_collate/f32_64x3x224x224/NCHW_buffers4",
+            "value": 2599388,
+            "range": "± 3228",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_collate/f32_64x3x224x224/NHWC_buffers0",
+            "value": 13179663,
+            "range": "± 1273012",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_loader/png_224_f32_nchw/w1_buffers0",
+            "value": 262113492,
+            "range": "± 1819314",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_loader/png_224_f32_nchw/w1_buffers8",
+            "value": 168365880,
+            "range": "± 2254483",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_loader/png_224_f32_nchw/w4_buffers0",
+            "value": 182107651,
+            "range": "± 1362916",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "image_loader/png_224_f32_nchw/w4_buffers8",
+            "value": 148758109,
+            "range": "± 1011755",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "item_concurrency/w1_items1",
+            "value": 14645170,
+            "range": "± 242119",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "item_concurrency/w1_items2",
+            "value": 7456014,
+            "range": "± 129721",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "item_concurrency/w1_items4",
+            "value": 3918528,
+            "range": "± 117468",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "item_concurrency/w2_items2",
+            "value": 3894476,
+            "range": "± 152881",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "item_concurrency/w4_items1",
+            "value": 7363393,
+            "range": "± 610346",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "num_workers/workers/0",
+            "value": 39939571,
+            "range": "± 31793",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "num_workers/workers/1",
+            "value": 40128244,
+            "range": "± 248779",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "num_workers/workers/2",
+            "value": 20115555,
+            "range": "± 37578",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "num_workers/workers/4",
+            "value": 10599821,
+            "range": "± 387815",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "prefetch_depth/sequential",
+            "value": 16174878,
+            "range": "± 39941",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "prefetch_depth/depth/1",
+            "value": 6203152,
+            "range": "± 106056",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "prefetch_depth/depth/2",
+            "value": 6203641,
+            "range": "± 128236",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "prefetch_depth/depth/4",
+            "value": 6159364,
+            "range": "± 122344",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "prefetch_depth/depth/8",
+            "value": 6139238,
+            "range": "± 123916",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/local_files/num_workers/0",
+            "value": 31763439,
+            "range": "± 47483",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/local_files/num_workers/1",
+            "value": 33874924,
+            "range": "± 355889",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/local_files/num_workers/2",
+            "value": 18848115,
+            "range": "± 256961",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/local_files/num_workers/4",
+            "value": 19161824,
+            "range": "± 1068589",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/remote_2ms/threads/4",
+            "value": 266545746,
+            "range": "± 206209",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/remote_2ms/threads/16",
+            "value": 74730315,
+            "range": "± 2214896",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "real_world/remote_2ms/threads/64",
+            "value": 20797853,
+            "range": "± 495530",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/sequential/1000",
+            "value": 2539,
+            "range": "± 16",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/random/1000",
+            "value": 4204,
+            "range": "± 51",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/sequential/10000",
+            "value": 25110,
+            "range": "± 150",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/random/10000",
+            "value": 45547,
+            "range": "± 162",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/sequential/100000",
+            "value": 271127,
+            "range": "± 2742",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sampler/random/100000",
+            "value": 480088,
+            "range": "± 7915",
             "unit": "ns/iter"
           }
         ]
