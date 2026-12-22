@@ -20,23 +20,27 @@ on:
 permissions:
   contents: read
 
+# A new push replaces the run of the previous one. Never cancel a release.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
+
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
 
 jobs:
   # ── Build Python wheels (always — validates compilation on dev too) ───────
-  # 21 combinations: 3 platforms × CPython 3.11 to 3.15 (GIL) and
-  # free-threaded 3.14t, 3.15t. One wheel per interpreter rather than abi3:
-  # the limited API is slower on the per-batch paths, and has no free-threaded
-  # form.
+  # 9 wheels, 3 for each platform: one for every GIL build from CPython
+  # 3.11 (abi3, the stable ABI), and one for each free-threaded build, 3.14t
+  # and 3.15t, which cannot load abi3 wheels.
   build-wheels:
     name: Wheel (${{ matrix.platform.target }}, ${{ matrix.python }})
     runs-on: ${{ matrix.platform.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14", "3.15", "3.14t", "3.15t"]
+        python: ["3.11", "3.14t", "3.15t"]
         platform:
           - os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
@@ -81,7 +85,8 @@ jobs:
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || '' }}
           args: >-
-            --release --features python --out dist
+            --release --out dist
+            --features python${{ !endsWith(matrix.python, 't') && ',pyo3/abi3-py311' || '' }}
             --interpreter ${{ runner.os == 'macOS' && steps.pypath.outputs.path || matrix.python }}
           sccache: ${{ github.event_name != 'release' }}
         env:

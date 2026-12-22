@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# A new push replaces the run of the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
@@ -116,7 +121,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Every interpreter with a wheel. On the GIL builds the workers take
+          # Every supported interpreter. On the GIL builds the workers take
           # turns running Python code, which the free-threaded builds never do.
           - python: "3.11"
           - python: "3.12"
@@ -142,12 +147,23 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
 
+      # Without the project and without syncing later: uv would build it for
+      # this exact interpreter, and Python imports that module before the abi3 one.
       - name: Install dev dependencies
-        run: uv sync --group dev
+        run: uv sync --group dev --no-install-project
 
-      - name: Build & install wheel
-        run: uv run maturin develop --features python
+      # The same features as the published wheels (publish.yml).
+      - name: Build & install
+        run: >-
+          uv run --no-sync maturin develop
+          --features python${{ !endsWith(matrix.python, 't') && ',pyo3/abi3-py311' || '' }}
+
+      - name: Check that the abi3 module is the one tested
+        if: ${{ !endsWith(matrix.python, 't') }}
+        run: >-
+          uv run --no-sync python -c
+          "from dataloader_rs import dataloader_rs as m; print(m.__file__); assert m.__file__.endswith('.abi3.so')"
 
       # -X gil=0 keeps the GIL off on free-threaded builds; GIL builds have no such flag.
       - name: pytest
-        run: uv run python ${{ endsWith(matrix.python, 't') && '-X gil=0' || '' }} -m pytest -v
+        run: uv run --no-sync python ${{ endsWith(matrix.python, 't') && '-X gil=0' || '' }} -m pytest -v
