@@ -32,16 +32,16 @@ env:
 jobs:
   # ── Build Python wheels (always — validates compilation on dev too) ───────
   # 9 wheels, 3 for each platform. Two use a stable ABI, so later versions of
-  # CPython load them too: abi3 for the GIL builds from 3.11, and abi3t for the
-  # free-threaded builds from 3.15. 3.14t has no stable ABI and needs its own
-  # wheel (PyO3 ignores the abi3t feature there).
+  # CPython load them too: abi3 for the GIL builds from 3.11, and abi3t for all
+  # builds from 3.15. 3.14t has no stable ABI and needs its own wheel.
+  # One job builds the 3 wheels of a platform: they share the compiled
+  # dependencies, and macOS runners are scarce.
   build-wheels:
-    name: Wheel (${{ matrix.platform.target }}, ${{ matrix.python }})
+    name: Wheels (${{ matrix.platform.target }})
     runs-on: ${{ matrix.platform.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.14t", "3.15t"]
         platform:
           - os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
@@ -63,39 +63,55 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: github.event_name != 'release'
         with:
-          key: publish-${{ matrix.platform.target }}-${{ matrix.python }}
+          key: publish-${{ matrix.platform.target }}
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-      # On macOS maturin runs natively — install the free-threaded interpreter
-      # via uv (setup-python does not provide free-threaded builds).
-      # On Linux maturin runs inside the manylinux container which already
-      # ships the interpreters; no host-side Python setup is needed.
+      # On macOS maturin runs natively and needs the path of each interpreter.
+      # On Linux it runs in the manylinux container, which ships them.
       - name: Install Python (macOS only)
         if: runner.os == 'macOS'
-        run: uv python install ${{ matrix.python }}
+        id: python
+        run: |
+          uv python install 3.11 3.14t 3.15t
+          echo "gil=$(uv python find 3.11)" >> "$GITHUB_OUTPUT"
+          echo "free_threaded=$(uv python find 3.14t) $(uv python find 3.15t)" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve interpreter path (macOS only)
-        if: runner.os == 'macOS'
-        id: pypath
-        run: echo "path=$(uv python find ${{ matrix.python }})" >> $GITHUB_OUTPUT
-
-      - name: Build wheel
+      # Two builds: with both features at once, maturin makes no abi3 wheel.
+      - name: Build the abi3 wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
         with:
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || '' }}
           args: >-
             --release --out dist
-            --features python,pyo3/${{ endsWith(matrix.python, 't') && 'abi3t-py315' || 'abi3-py311' }}
-            --interpreter ${{ runner.os == 'macOS' && steps.pypath.outputs.path || matrix.python }}
+            --features python,pyo3/abi3-py311
+            --interpreter ${{ steps.python.outputs.gil || '3.11' }}
           sccache: ${{ github.event_name != 'release' }}
         env:
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.platform.macos_target || '' }}
 
+      # PyO3 ignores the abi3t feature on 3.14t.
+      - name: Build the 3.14t and abi3t wheels
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          target: ${{ matrix.platform.target }}
+          manylinux: ${{ matrix.platform.manylinux || '' }}
+          args: >-
+            --release --out dist
+            --features python,pyo3/abi3t-py315
+            --interpreter ${{ steps.python.outputs.free_threaded || '3.14t 3.15t' }}
+          sccache: ${{ github.event_name != 'release' }}
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.platform.macos_target || '' }}
+
+      # A stable ABI that is not applied gives a wheel for one version, not an error.
+      - name: Check the 3 wheels
+        run: ls dist/*-cp311-abi3-*.whl dist/*-cp314-cp314t-*.whl dist/*-cp315-*abi3t-*.whl
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: wheel-${{ matrix.platform.target }}-${{ matrix.python }}
+          name: wheel-${{ matrix.platform.target }}
           path: dist/*.whl
 
   # ── Source distribution: other interpreters and platforms build from it ──
