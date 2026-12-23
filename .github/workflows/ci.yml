@@ -152,17 +152,18 @@ jobs:
       - name: Install dev dependencies
         run: uv sync --group dev --no-install-project
 
-      # The same features as the published wheels (publish.yml).
+      # The same features as the wheel that pip and uv choose (publish.yml):
+      # abi3t from 3.15, with or without the GIL.
       - name: Build & install
         run: >-
           uv run --no-sync maturin develop
-          --features python,pyo3/${{ endsWith(matrix.python, 't') && 'abi3t-py315' || 'abi3-py311' }}
+          --features python,pyo3/${{ (endsWith(matrix.python, 't') || matrix.python == '3.15') && 'abi3t-py315' || 'abi3-py311' }}
 
       # 3.14t has no stable ABI: its module is specific to that version.
       - name: Check that the stable ABI module is the one tested
         if: matrix.python != '3.14t'
         env:
-          TAG: ${{ endsWith(matrix.python, 't') && '.abi3t' || '.abi3.' }}
+          TAG: ${{ startsWith(matrix.python, '3.15') && '.abi3t' || '.abi3.' }}
         run: >-
           uv run --no-sync python -c
           "import os; from dataloader_rs import dataloader_rs as m; print(m.__file__); assert os.environ['TAG'] in os.path.basename(m.__file__)"
