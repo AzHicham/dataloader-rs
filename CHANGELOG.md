@@ -1,3 +1,21 @@
+## [0.3.1](https://github.com/AzHicham/dataloader-rs/compare/0.3.0...0.3.1) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update the Rust and Python dependencies ([b6cfeb7](https://github.com/AzHicham/dataloader-rs/commit/b6cfeb76b6cc2705a95c6e9253e129d7c6885546))
+* **pre-commit:** update ruff to 0.17.8 ([d2b34e9](https://github.com/AzHicham/dataloader-rs/commit/d2b34e9625ac3cbe4b53be6d4ff0e2f1e3da8848))
+* **python:** build without errors or warnings on the abi3t stable ABI ([85b8400](https://github.com/AzHicham/dataloader-rs/commit/85b84004c4bde7e249836cf356cc81b9915da14f))
+* use aws-lc instead of ring for TLS ([aa46de5](https://github.com/AzHicham/dataloader-rs/commit/aa46de57fc0ec89d34601bd3d91d12448e8c495b))
+
+### CI/CD
+
+* build the wheels of each platform in one job ([7fe78db](https://github.com/AzHicham/dataloader-rs/commit/7fe78dbebad8dadaef869c0bedb79bb658130392))
+* publish to crates.io with trusted publishing ([b8d4c33](https://github.com/AzHicham/dataloader-rs/commit/b8d4c33fc75011a4a3d91c96080f020a306fe126))
+* **python:** build the 3.15t wheel for the abi3t stable ABI ([152a51d](https://github.com/AzHicham/dataloader-rs/commit/152a51dea97097d4f162a4a7498366441f764422))
+* **python:** one abi3 wheel for the GIL builds of CPython ([960bd15](https://github.com/AzHicham/dataloader-rs/commit/960bd15585b22d002d7663b18246c587d98dc0c3))
+* stop the source distribution job from filling the disk ([db86b73](https://github.com/AzHicham/dataloader-rs/commit/db86b731cc6c4023d521539911d0cae9190a094e)), references [PyO3/maturin#3439](https://github.com/PyO3/maturin/issues/3439)
+* update the actions and semantic-release to 26 ([3b022a6](https://github.com/AzHicham/dataloader-rs/commit/3b022a6a5460b489fc340a4ba378457edf4dc643))
+
 ## [0.3.0](https://github.com/AzHicham/dataloader-rs/compare/0.2.0...0.3.0) (2026-11-10)
 
 ### Features
