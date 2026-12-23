@@ -49,7 +49,7 @@ jobs:
           - os: ubuntu-26.04-arm
             target: aarch64-unknown-linux-gnu
             manylinux: "2_28"
-          - os: macos-15
+          - os: macos-26
             target: aarch64-apple-darwin
             macos_target: "11.0"
 
