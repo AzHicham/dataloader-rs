@@ -31,9 +31,10 @@ env:
 
 jobs:
   # ── Build Python wheels (always — validates compilation on dev too) ───────
-  # 9 wheels, 3 for each platform: one for every GIL build from CPython
-  # 3.11 (abi3, the stable ABI), and one for each free-threaded build, 3.14t
-  # and 3.15t, which cannot load abi3 wheels.
+  # 9 wheels, 3 for each platform. Two use a stable ABI, so later versions of
+  # CPython load them too: abi3 for the GIL builds from 3.11, and abi3t for the
+  # free-threaded builds from 3.15. 3.14t has no stable ABI and needs its own
+  # wheel (PyO3 ignores the abi3t feature there).
   build-wheels:
     name: Wheel (${{ matrix.platform.target }}, ${{ matrix.python }})
     runs-on: ${{ matrix.platform.os }}
@@ -86,7 +87,7 @@ jobs:
           manylinux: ${{ matrix.platform.manylinux || '' }}
           args: >-
             --release --out dist
-            --features python${{ !endsWith(matrix.python, 't') && ',pyo3/abi3-py311' || '' }}
+            --features python,pyo3/${{ endsWith(matrix.python, 't') && 'abi3t-py315' || 'abi3-py311' }}
             --interpreter ${{ runner.os == 'macOS' && steps.pypath.outputs.path || matrix.python }}
           sccache: ${{ github.event_name != 'release' }}
         env:

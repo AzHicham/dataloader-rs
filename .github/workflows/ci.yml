@@ -148,7 +148,7 @@ jobs:
           python-version: ${{ matrix.python }}
 
       # Without the project and without syncing later: uv would build it for
-      # this exact interpreter, and Python imports that module before the abi3 one.
+      # this exact interpreter, and Python imports that module before the stable ABI one.
       - name: Install dev dependencies
         run: uv sync --group dev --no-install-project
 
@@ -156,13 +156,16 @@ jobs:
       - name: Build & install
         run: >-
           uv run --no-sync maturin develop
-          --features python${{ !endsWith(matrix.python, 't') && ',pyo3/abi3-py311' || '' }}
+          --features python,pyo3/${{ endsWith(matrix.python, 't') && 'abi3t-py315' || 'abi3-py311' }}
 
-      - name: Check that the abi3 module is the one tested
-        if: ${{ !endsWith(matrix.python, 't') }}
+      # 3.14t has no stable ABI: its module is specific to that version.
+      - name: Check that the stable ABI module is the one tested
+        if: matrix.python != '3.14t'
+        env:
+          SUFFIX: ${{ endsWith(matrix.python, 't') && '.abi3t.so' || '.abi3.so' }}
         run: >-
           uv run --no-sync python -c
-          "from dataloader_rs import dataloader_rs as m; print(m.__file__); assert m.__file__.endswith('.abi3.so')"
+          "import os; from dataloader_rs import dataloader_rs as m; print(m.__file__); assert m.__file__.endswith(os.environ['SUFFIX'])"
 
       # -X gil=0 keeps the GIL off on free-threaded builds; GIL builds have no such flag.
       - name: pytest
