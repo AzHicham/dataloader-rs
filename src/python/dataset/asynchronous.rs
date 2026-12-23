@@ -180,6 +180,10 @@ struct Pending {
     future: Option<Py<PyAny>>,
 }
 
+// Nothing in it is pinned. Not automatic with the abi3t stable ABI, where PyO3 makes the Python
+// objects `!Unpin`.
+impl Unpin for Pending {}
+
 impl Future for Pending {
     type Output = PyResult<Py<PyAny>>;
 

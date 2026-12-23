@@ -5,9 +5,17 @@
 use std::result::Result as StdResult;
 use std::sync::Once;
 
-use rustls::crypto::ring;
+use rustls::crypto::{CryptoProvider, ring};
 
 use crate::error::{Error, Result};
+
+/// The *ring* provider, which needs no C library to build, unlike aws-lc.
+///
+/// rustls deprecates it only because it has no post-quantum key exchange.
+#[allow(deprecated)]
+pub(crate) fn ring_provider() -> CryptoProvider {
+    ring::default_provider()
+}
 
 /// Make *ring* the process's rustls provider, unless one is installed already (reqwest built
 /// without a provider uses the process's).
@@ -15,7 +23,7 @@ pub(crate) fn install_ring_provider() {
     static ONCE: Once = Once::new();
     ONCE.call_once(|| {
         // Err: another provider was installed first, which rustls then uses.
-        let _ = ring::default_provider().install_default();
+        let _ = ring_provider().install_default();
     });
 }
 
