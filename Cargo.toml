@@ -21,14 +21,13 @@ torch-rs = ["dep:tch"]
 python = ["dep:pyo3", "async", "http", "object-store", "image"]
 # AsyncDataset and DataLoader::builder_async: items fetched by futures on tokio.
 async = ["dep:tokio", "tokio/time", "dep:futures-util", "dep:bytes", "dep:percent-encoding"]
-# HttpDataset: reqwest over rustls (ring provider, bundled Mozilla roots).
-http = ["async", "dep:reqwest", "dep:rustls", "dep:webpki-root-certs"]
+# HttpDataset: reqwest over rustls (aws-lc provider, bundled Mozilla roots).
+http = ["async", "dep:reqwest", "dep:webpki-root-certs"]
 # ObjectStoreDataset: S3, GCS, Azure and HTTP stores of the object_store crate, same TLS.
 object-store = [
     "async",
     "dep:object_store",
     "dep:reqwest",
-    "dep:rustls",
     "dep:webpki-root-certs",
 ]
 # Image transforms (decode, crop, pad, resize, ...) and ImageCollator: pure-Rust codecs.
@@ -78,20 +77,14 @@ optional         = true
 [dependencies.reqwest]
 version          = "0.13"
 default-features = false
-features         = ["rustls-no-provider"]
+features         = ["rustls"]
 optional         = true
 
-# The `*-base` features plus `ring` keep aws-lc out; reqwest's TLS is set above.
+# The `*-base` features leave TLS to reqwest, above; `aws-lc-rs` signs the requests.
 [dependencies.object_store]
 version          = "0.14"
 default-features = false
-features         = ["aws-base", "gcp-base", "azure-base", "http-base", "reqwest", "ring"]
-optional         = true
-
-[dependencies.rustls]
-version          = "0.23"
-default-features = false
-features         = ["ring", "std", "tls12"]
+features         = ["aws-base", "gcp-base", "azure-base", "http-base", "reqwest", "aws-lc-rs"]
 optional         = true
 
 [dependencies.webpki-root-certs]
@@ -162,7 +155,7 @@ features         = ["macros", "rt-multi-thread", "time", "net", "io-util"]
 [dev-dependencies.tokio-rustls]
 version          = "0.26"
 default-features = false
-features         = ["ring", "tls12"]
+features         = ["aws-lc-rs", "tls12"]
 
 # Property tests of the location templates.
 [dev-dependencies.proptest]

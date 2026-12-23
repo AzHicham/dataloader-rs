@@ -23,7 +23,7 @@ use reqwest::Url;
 use super::{
     location::Locations,
     template::{Escape, Template},
-    tls::{install_ring_provider, mozilla_roots},
+    tls::mozilla_roots,
 };
 use crate::{
     dataset::{AsyncDataset, Column, DEFAULT_MAX_BYTES, FetchError, Retry},
@@ -411,7 +411,6 @@ fn open_store(
     }
     let (scheme, prefix) = ObjectStoreScheme::parse(&url)?;
     let prefix = Path::parse(prefix)?;
-    install_ring_provider();
     let roots = mozilla_roots(Certificate::from_der)?;
     let mut client = roots.into_iter().fold(
         ClientOptions::new().with_no_system_certificates(true),

@@ -17,16 +17,15 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 use std::time::Duration;
 
-use rustls::ServerConfig;
-use rustls::pki_types::pem::PemObject;
-use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpListener;
 use tokio::runtime::Builder;
 use tokio::time::sleep;
 use tokio_rustls::TlsAcceptor;
-
-use crate::dataset::io::tls::ring_provider;
+use tokio_rustls::rustls::ServerConfig;
+use tokio_rustls::rustls::crypto::aws_lc_rs;
+use tokio_rustls::rustls::pki_types::pem::PemObject;
+use tokio_rustls::rustls::pki_types::{CertificateDer, PrivateKeyDer};
 
 pub(crate) const CA_PEM: &[u8] = include_bytes!("../../../tests/fixtures/tls/ca.pem");
 const CERT_PEM: &[u8] = include_bytes!("../../../tests/fixtures/tls/localhost.pem");
@@ -48,7 +47,7 @@ impl TestServer {
     pub(crate) fn start_tls() -> Self {
         let certs = vec![CertificateDer::from_pem_slice(CERT_PEM).unwrap()];
         let key = PrivateKeyDer::from_pem_slice(KEY_PEM).unwrap();
-        let config = ServerConfig::builder_with_provider(Arc::new(ring_provider()))
+        let config = ServerConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
             .with_safe_default_protocol_versions()
             .unwrap()
             .with_no_client_auth()

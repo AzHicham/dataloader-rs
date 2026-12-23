@@ -18,7 +18,7 @@ use crate::{
         io::{
             location::Locations,
             template::{Escape, Template},
-            tls::{install_ring_provider, mozilla_roots},
+            tls::mozilla_roots,
         },
     },
     error::Result,
@@ -39,9 +39,9 @@ const INITIAL_BODY_CAPACITY: u64 = 1 << 20;
 /// `max_bytes` fails the item, checked against `Content-Length` before reading and again while
 /// reading. Responses are not decompressed.
 ///
-/// TLS is rustls with the *ring* provider, checking certificates against the bundled Mozilla
-/// roots (`webpki-root-certs`), not the system store. If no rustls provider is installed for
-/// the process yet, building the first client installs *ring* as the default.
+/// TLS is rustls, checking certificates against the bundled Mozilla roots
+/// (`webpki-root-certs`), not the system store. It uses the process's rustls provider if one is
+/// installed, or else aws-lc.
 ///
 /// ```no_run
 /// use std::time::Duration;
@@ -250,7 +250,6 @@ impl HttpDatasetBuilder {
             value.set_sensitive(true);
             headers.insert(name, value);
         }
-        install_ring_provider();
         let builder = Client::builder()
             .default_headers(headers)
             .timeout(self.timeout)
