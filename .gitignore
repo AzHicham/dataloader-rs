@@ -52,3 +52,7 @@ Thumbs.db
 /dataloader_rs/*.so
 /dataloader_rs/*.pyd
 *.pyc
+
+# Built wheels and sdists. maturin 1.17 packs its own output into the sdist when
+# git does not ignore it, until the disk is full (PyO3/maturin#3439).
+/dist/
